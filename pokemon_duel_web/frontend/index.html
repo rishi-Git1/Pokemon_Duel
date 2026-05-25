@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pokémon Duel Web</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <nav class="top-nav">
+      <a href="#/" class="brand">Pokémon Duel Web</a>
+      <div class="nav-links">
+        <a href="#/" data-route="/">Hub</a>
+        <a href="#/deck" data-route="/deck">Deck Builder</a>
+        <a href="#/play" data-route="/play" id="nav-play">Match</a>
+      </div>
+    </nav>
+
+    <main id="app"></main>
+
+    <dialog id="battle-modal">
+      <div class="battle-modal-inner">
+        <h2>Battle!</h2>
+        <div class="battle-wheels">
+          <div class="wheel-panel" id="battle-attacker">
+            <h3>You</h3>
+            <canvas id="wheel-attacker" width="180" height="180"></canvas>
+            <p class="spin-result" id="attacker-result"></p>
+          </div>
+          <div class="wheel-panel" id="battle-defender">
+            <h3>Opponent</h3>
+            <canvas id="wheel-defender" width="180" height="180"></canvas>
+            <p class="spin-result" id="defender-result"></p>
+          </div>
+        </div>
+        <p id="battle-outcome" class="battle-outcome"></p>
+        <button type="button" id="battle-close">Continue</button>
+      </div>
+    </dialog>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

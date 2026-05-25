@@ -1,0 +1,216 @@
+{
+  "pokemon_minidex": [
+    {
+      "id": 1,
+      "national_dex_id": 353,
+      "name": "Shuppet",
+      "rarity": "Uncommon",
+      "mp": 3,
+      "category": "Runner / Infiltrator",
+      "ability": {
+        "name": "Infiltrator",
+        "description": "This Pokémon can move through and jump over adjacent opposing Pokémon figures."
+      },
+      "wheel_allocation": [
+        {"color": "Blue", "name": "Dodge", "size": 24, "value": 0},
+        {"color": "Purple", "name": "Night Shade", "size": 32, "stars": 1, "value": 0},
+        {"color": "White", "name": "Ominous Wind", "size": 28, "value": 10},
+        {"color": "Red", "name": "Miss", "size": 12, "value": 0}
+      ]
+    },
+    {
+      "id": 2,
+      "national_dex_id": 92,
+      "name": "Gastly",
+      "rarity": "Rare",
+      "mp": 3,
+      "category": "Runner / Disruptor",
+      "ability": {
+        "name": "Gaseous Body",
+        "description": "Can pass through other Pokémon. Cannot surround opponents or capture entry points directly."
+      },
+      "wheel_allocation": [
+        {"color": "Blue", "name": "Invisibility", "size": 36, "value": 0},
+        {"color": "Purple", "name": "Destiny Bond", "size": 24, "stars": 2, "value": 0},
+        {"color": "White", "name": "Lick", "size": 24, "value": 20},
+        {"color": "Red", "name": "Miss", "size": 12, "value": 0}
+      ]
+    },
+    {
+      "id": 3,
+      "national_dex_id": 151,
+      "name": "Mew",
+      "rarity": "EX",
+      "mp": 3,
+      "category": "Runner / Anti-Meta",
+      "ability": {
+        "name": "Synchronize",
+        "description": "If this Pokémon is inflicted with a status condition, the battling opponent gets the same condition."
+      },
+      "wheel_allocation": [
+        {"color": "Blue", "name": "Vanish", "size": 20, "value": 0},
+        {"color": "Gold", "name": "Hyper Sonic", "size": 44, "value": 30},
+        {"color": "White", "name": "Psychic", "size": 24, "value": 50},
+        {"color": "Red", "name": "Miss", "size": 8, "value": 0}
+      ]
+    },
+    {
+      "id": 4,
+      "national_dex_id": 25,
+      "name": "Pikachu",
+      "rarity": "Rare",
+      "mp": 2,
+      "category": "Midfield Fighter",
+      "ability": {
+        "name": "Static",
+        "description": "When knocked out by a physical attack, the battling opponent is paralyzed."
+      },
+      "wheel_allocation": [
+        {"color": "Gold", "name": "Quick Attack", "size": 28, "value": 30},
+        {"color": "White", "name": "Thunderbolt", "size": 40, "value": 100},
+        {"color": "Purple", "name": "Thunder Wave", "size": 20, "stars": 1, "value": 0},
+        {"color": "Red", "name": "Miss", "size": 8, "value": 0}
+      ]
+    },
+    {
+      "id": 5,
+      "national_dex_id": 83,
+      "name": "Farfetch'd",
+      "rarity": "Common",
+      "mp": 2,
+      "category": "Midfield Fighter",
+      "ability": {
+        "name": "Leek Shield",
+        "description": "Reduces the baseline physical damage of adjacent opposing non-flying Pokémon by 10."
+      },
+      "wheel_allocation": [
+        {"color": "White", "name": "Slash", "size": 56, "value": 60},
+        {"color": "Blue", "name": "Dodge", "size": 24, "value": 0},
+        {"color": "Red", "name": "Miss", "size": 16, "value": 0}
+      ]
+    },
+    {
+      "id": 6,
+      "national_dex_id": 448,
+      "name": "Lucario",
+      "rarity": "EX",
+      "mp": 2,
+      "category": "Midfield Striker",
+      "ability": {
+        "name": "Inner Focus",
+        "description": "This Pokémon is completely immune to knockback, switch, or displacement effects from enemy plates."
+      },
+      "wheel_allocation": [
+        {"color": "Purple", "name": "Aura Sphere", "size": 28, "stars": 2, "value": 0},
+        {"color": "White", "name": "Metal Claw", "size": 48, "value": 70},
+        {"color": "Blue", "name": "Dodge", "size": 12, "value": 0},
+        {"color": "Red", "name": "Miss", "size": 8, "value": 0}
+      ]
+    },
+    {
+      "id": 7,
+      "national_dex_id": 41,
+      "name": "Zubat",
+      "rarity": "Common",
+      "mp": 2,
+      "category": "Status Disruptor",
+      "ability": {
+        "name": "Inner Focus",
+        "description": "Immune to flinching or skipping phases due to opponent's pre-battle activation traits."
+      },
+      "wheel_allocation": [
+        {"color": "Purple", "name": "Supersonic", "size": 40, "stars": 1, "value": 0},
+        {"color": "White", "name": "Bite", "size": 36, "value": 20},
+        {"color": "Red", "name": "Miss", "size": 20, "value": 0}
+      ]
+    },
+    {
+      "id": 8,
+      "national_dex_id": 97,
+      "name": "Hypno",
+      "rarity": "Uncommon",
+      "mp": 2,
+      "category": "Status Disruptor",
+      "ability": {
+        "name": "Insomnia",
+        "description": "This Pokémon cannot be put to sleep by opposing Purple moves."
+      },
+      "wheel_allocation": [
+        {"color": "Purple", "name": "Hypnosis", "size": 44, "stars": 2, "value": 0},
+        {"color": "White", "name": "Pound", "size": 36, "value": 40},
+        {"color": "Red", "name": "Miss", "size": 16, "value": 0}
+      ]
+    },
+    {
+      "id": 9,
+      "national_dex_id": 143,
+      "name": "Snorlax",
+      "rarity": "Rare",
+      "mp": 1,
+      "category": "Defensive Anchor",
+      "ability": {
+        "name": "Still Pond",
+        "description": "Opposing figures cannot move through or jump over this Pokémon under any circumstance."
+      },
+      "wheel_allocation": [
+        {"color": "White", "name": "Body Slam", "size": 40, "value": 100},
+        {"color": "Purple", "name": "Big Yawn", "size": 36, "stars": 2, "value": 0},
+        {"color": "Blue", "name": "Protect", "size": 12, "value": 0},
+        {"color": "Red", "name": "Miss", "size": 8, "value": 0}
+      ]
+    },
+    {
+      "id": 10,
+      "national_dex_id": 9,
+      "name": "Blastoise",
+      "rarity": "EX",
+      "mp": 1,
+      "category": "Defensive Anchor",
+      "ability": {
+        "name": "Heavy Armor",
+        "description": "If hit by an attack dealing more than 120 damage, the battle resolution automatically results in a draw."
+      },
+      "wheel_allocation": [
+        {"color": "White", "name": "Hydro Pump", "size": 44, "value": 100},
+        {"color": "Purple", "name": "Mirror Coat", "size": 24, "stars": 2, "value": 0},
+        {"color": "Blue", "name": "Withdraw", "size": 20, "value": 0},
+        {"color": "Red", "name": "Miss", "size": 8, "value": 0}
+      ]
+    },
+    {
+      "id": 11,
+      "national_dex_id": 6,
+      "name": "Charizard",
+      "rarity": "EX",
+      "mp": 1,
+      "category": "Heavy Sweeper",
+      "ability": {
+        "name": "Speed Booster",
+        "description": "Gain +1 MP for the rest of the game after winning its first direct battlefield spin knockout."
+      },
+      "wheel_allocation": [
+        {"color": "White", "name": "Dragon Tail", "size": 36, "value": 80},
+        {"color": "White", "name": "Fire Spin", "size": 40, "value": 120},
+        {"color": "Purple", "name": "Flamethrower", "size": 12, "stars": 1, "value": 0},
+        {"color": "Red", "name": "Miss", "size": 8, "value": 0}
+      ]
+    },
+    {
+      "id": 12,
+      "national_dex_id": 386,
+      "name": "Deoxys (Attack Forme)",
+      "rarity": "EX",
+      "mp": 2,
+      "category": "Glass Cannon",
+      "ability": {
+        "name": "Reflective Shell",
+        "description": "Forces the opponent to re-spin their wheel once per engagement if they roll a Gold or Blue segment."
+      },
+      "wheel_allocation": [
+        {"color": "White", "name": "Psycho Boost", "size": 64, "value": 130},
+        {"color": "Purple", "name": "Dimensional Slip", "size": 24, "stars": 1, "value": 0},
+        {"color": "Red", "name": "Miss", "size": 8, "value": 0}
+      ]
+    }
+  ]
+}
