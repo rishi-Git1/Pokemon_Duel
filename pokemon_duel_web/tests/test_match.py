@@ -38,3 +38,17 @@ def test_bench_entry(db: Session):
     moves = MatchManager.valid_moves(blue_bench.id)
     assert moves["from_bench"]
     assert moves["reachable"]
+
+
+def test_repair_legacy_invalid_node(db: Session):
+    deck = get_team_templates(db)
+    ai = get_ai_team_templates(db)
+    match = MatchManager.start(deck, ai, seed=0)
+    stuck = next(f for f in match.figures.values() if f.side.value == "blue")
+    stuck.node = "entry_t_left"
+    MatchManager.active()
+    assert stuck.node == "edge_t_left"
+
+    stuck.node = "totally_fake_node"
+    MatchManager.active()
+    assert stuck.node is None

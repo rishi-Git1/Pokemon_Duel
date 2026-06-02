@@ -184,9 +184,6 @@ async function onBoardClick(event) {
   }
 
   if (!selectedFigureId) return;
-  const rect = canvas.getBoundingClientRect();
-  const x = ((event.clientX - rect.left) / rect.width) * canvas.width;
-  const y = ((event.clientY - rect.top) / rect.height) * canvas.height;
 
   let closest = null;
   let best = Infinity;

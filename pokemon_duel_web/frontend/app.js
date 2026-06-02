@@ -7,17 +7,42 @@ let teamCache = null;
 let selectedPokemon = null;
 let matchActive = false;
 
-refreshMatchState().catch(() => {});
+function showError(err) {
+  console.error(err);
+  app.innerHTML = `
+    <section class="view">
+      <header class="view-header">
+        <h1>Something went wrong</h1>
+        <p class="muted">${err?.message || err}</p>
+      </header>
+      <p>Make sure the server was started from <code>pokemon_duel_web</code>:</p>
+      <pre class="code-block">cd pokemon_duel_web
+.venv\\Scripts\\uvicorn backend.main:app --reload</pre>
+      <button type="button" class="btn primary" id="retry-boot">Retry</button>
+    </section>
+  `;
+  document.getElementById("retry-boot")?.addEventListener("click", () => boot());
+}
 
-onRouteChange(async (route) => {
-  setActiveNav(route);
-  if (route === "/play" && !matchActive) {
-    navigate("/");
-    return;
+async function boot() {
+  try {
+    await refreshMatchState();
+    const route = parseRoute();
+    setActiveNav(route);
+    if (route === "/play" && !matchActive) {
+      navigate("/");
+      return;
+    }
+    if (route === "/") await renderHub();
+    else if (route === "/deck") await renderDeck();
+    else if (route === "/play") await initMatchView();
+  } catch (err) {
+    showError(err);
   }
-  if (route === "/") await renderHub();
-  else if (route === "/deck") await renderDeck();
-  else if (route === "/play") await initMatchView();
+}
+
+onRouteChange((route) => {
+  boot();
 });
 
 async function loadTeam() {
@@ -28,7 +53,8 @@ async function loadTeam() {
 async function refreshMatchState() {
   const data = await API.matchActive();
   matchActive = data.active;
-  document.getElementById("nav-play").classList.toggle("disabled", !matchActive);
+  const navPlay = document.getElementById("nav-play");
+  if (navPlay) navPlay.classList.toggle("disabled", !matchActive);
   return data;
 }
 

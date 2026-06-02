@@ -1,7 +1,9 @@
 const API = {
   async getTeam() {
     const res = await fetch("/api/team");
-    if (!res.ok) throw new Error(await res.text());
+    if (!res.ok) {
+      throw new Error(`Failed to load team library (${res.status}). Restart the server from pokemon_duel_web.`);
+    }
     return res.json();
   },
   async assignSlot(slotIndex, templateId) {
@@ -19,6 +21,9 @@ const API = {
   },
   async matchActive() {
     const res = await fetch("/api/match/active");
+    if (!res.ok) {
+      throw new Error(`Failed to load match state (${res.status}).`);
+    }
     return res.json();
   },
   async startMatch() {

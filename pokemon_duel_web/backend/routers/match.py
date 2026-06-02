@@ -44,6 +44,8 @@ def valid_moves(figure_id: int) -> dict:
         return MatchManager.valid_moves(figure_id)
     except RuntimeError as exc:
         raise HTTPException(status_code=404, detail=str(exc)) from exc
+    except KeyError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
 
@@ -54,6 +56,8 @@ def move_figure(figure_id: int, body: MoveRequest) -> dict:
         match = MatchManager.move_figure(figure_id, body.destination)
     except RuntimeError as exc:
         raise HTTPException(status_code=404, detail=str(exc)) from exc
+    except KeyError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
     return {"match": match.to_dict()}

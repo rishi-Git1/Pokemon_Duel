@@ -11,6 +11,11 @@ from typing import Any
 from backend.core.engine import BattleOutcome, build_wheel, resolve_battle, victory_probability
 from backend.core.graph import DEFAULT_BOARD, BoardGraph, PlayerSide
 
+# Nodes from earlier graph typos — remap in persisted in-memory matches.
+LEGACY_NODE_ALIASES: dict[str, str] = {
+    "entry_t_left": "edge_t_left",
+}
+
 
 class TurnPhase(str, Enum):
     BEFORE_MOVE = "before_move"
@@ -121,6 +126,9 @@ class MatchManager:
 
     @classmethod
     def active(cls) -> MatchState | None:
+        if cls._match is None:
+            return None
+        cls._repair_match_state(cls._match)
         return cls._match
 
     @classmethod
@@ -202,6 +210,9 @@ class MatchManager:
         figure = cls.get_figure(figure_id)
         if figure.side is not match.active_side:
             raise ValueError("Not your turn")
+
+        if destination not in match.board.nodes:
+            raise ValueError(f"Unknown board node: {destination}")
 
         moves = cls.valid_moves(figure_id)
         reachable = moves["reachable"]
@@ -287,7 +298,20 @@ class MatchManager:
     def _require_match(cls) -> MatchState:
         if cls._match is None:
             raise RuntimeError("No active match")
+        cls._repair_match_state(cls._match)
         return cls._match
+
+    @classmethod
+    def _repair_match_state(cls, match: MatchState) -> None:
+        """Use the latest board graph and fix figures stuck on invalid nodes."""
+        match.board = DEFAULT_BOARD
+        for fig in match.figures.values():
+            if fig.node is None:
+                continue
+            fig.node = LEGACY_NODE_ALIASES.get(fig.node, fig.node)
+            if fig.node not in match.board.nodes:
+                fig.node = None
+                fig.in_pc = False
 
     @classmethod
     def _effective_move_mp(cls, match: MatchState, figure: FigureState) -> int:
@@ -460,7 +484,12 @@ class MatchManager:
 
         match = cls._require_match()
         match.phase = TurnPhase.AI_TURN
-        execute_ai_turn(match)
+        try:
+            execute_ai_turn(match)
+        except (KeyError, ValueError) as exc:
+            match.last_action = f"AI turn recovered after error: {exc}"
+            match.phase = TurnPhase.BEFORE_MOVE
+            return
         if match.winner:
             match.phase = TurnPhase.GAME_OVER
             return

@@ -46,3 +46,11 @@ def test_adjacency_is_undirected():
     for node_id, neighbors in board.adjacency.items():
         for neighbor in neighbors:
             assert node_id in board.adjacency[neighbor]
+
+
+def test_adjacency_references_real_nodes():
+    board = DEFAULT_BOARD
+    for node_id, neighbors in board.adjacency.items():
+        assert node_id in board.nodes
+        for neighbor in neighbors:
+            assert neighbor in board.nodes

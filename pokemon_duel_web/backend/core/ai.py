@@ -85,6 +85,8 @@ def _find_goal_protection(match: MatchState) -> dict | None:
     threatened = False
     for fig in match.figures.values():
         if fig.side is PlayerSide.BLUE and fig.node and not fig.in_pc:
+            if fig.node not in match.board.nodes:
+                continue
             dists = match.board.reachable_nodes(fig.node, 2)
             if own_goal in dists and dists[own_goal] <= 2:
                 threatened = True
@@ -173,6 +175,8 @@ def _find_any_move(match: MatchState) -> dict | None:
 
 
 def _distance(match: MatchState, start: str, goal: str) -> int:
+    if start not in match.board.nodes:
+        return 999
     dists = match.board.reachable_nodes(start, 99)
     return dists.get(goal, 999)
 

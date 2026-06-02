@@ -112,7 +112,7 @@ BOARD_EDGES: tuple[tuple[str, str], ...] = (
     # Top outer chain
     ("entry_tl", "edge_l_1"),
     ("entry_tl", "edge_t_left"),
-    ("entry_t_left", "goal_top"),
+    ("edge_t_left", "goal_top"),
     ("edge_t_left", "link_tl"),
     ("edge_t_right", "goal_top"),
     ("edge_t_right", "link_tr"),
@@ -267,6 +267,8 @@ class BoardGraph:
                 continue
 
             for neighbor in self.neighbors(current):
+                if neighbor not in self.nodes:
+                    continue
                 if not can_traverse(neighbor):
                     continue
                 next_dist = current_dist + 1
@@ -365,6 +367,15 @@ def build_default_board() -> BoardGraph:
         )
 
     adjacency = _build_adjacency(BOARD_EDGES)
+
+    unknown_endpoints = {
+        node_id
+        for edge in BOARD_EDGES
+        for node_id in edge
+        if node_id not in nodes
+    }
+    if unknown_endpoints:
+        raise ValueError(f"Edges reference unknown nodes: {sorted(unknown_endpoints)}")
 
     missing = set(nodes) - set(adjacency)
     if missing:
